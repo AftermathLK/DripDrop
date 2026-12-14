@@ -1,0 +1,19 @@
+configuration:
+  entity:
+    name: Flow sensor
+    description: Set the entity ID of your instantaneous flow rate in US gal/min before starting.
+  history_days:
+    name: Raw history (days)
+    description: Match the number of days your Recorder retains state changes.
+  continuous_minutes:
+    name: Continuous draw (minutes)
+    description: Alert when an uninterrupted draw lasts this long.
+  high_gpm:
+    name: High flow (GPM)
+    description: Alert after 30 seconds at or above this rate.
+  away_minutes:
+    name: Flow while away (minutes)
+    description: Choose the away indicator under Settings in the DripDrop panel.
+  hour_floor_gal:
+    name: Minimum daytime threshold (gallons)
+    description: Lower bound for the learned hourly warning threshold outside overnight hours.

@@ -1,0 +1,24 @@
+{
+  "name": "dripdrop",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13"
+  },
+  "scripts": {
+    "start": "node src/start.js",
+    "demo": "node src/start.js --demo",
+    "screenshots": "node tools/screenshots.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "mqtt": "5.14.1"
+  },
+  "devDependencies": {
+    "mqtt-packet": "9.0.2",
+    "playwright": "1.66.0",
+    "ws": "8.23.2",
+    "yaml": "2.9.1"
+  }
+}

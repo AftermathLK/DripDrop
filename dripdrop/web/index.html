@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DripDrop</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <h1><svg width="34" height="38" viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="water" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#42e4cc"/><stop offset=".55" stop-color="#0eaff1"/><stop offset="1" stop-color="#2257e8"/></linearGradient></defs><path fill="url(#water)" d="M32 2C27 12 4 30 4 44a28 27 0 0 0 56 0C60 30 37 12 32 2Z"/><path stroke="white" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" d="M13 45h9l6-13 8 24 6-14h9"/></svg>DripDrop</h1>
+  <span id="connection"></span><button id="configure">Settings</button>
+</div></header>
+<main>
+  <div id="notice" role="status" hidden></div>
+  <div id="warnings" hidden></div>
+  <section class="stats">
+    <div><small id="source">Current flow</small><strong id="flow">—</strong><span id="active"></span></div>
+    <button id="today"><small>Today ↗</small><strong>—</strong><span></span></button>
+    <button id="week"><small>This week ↗</small><strong>—</strong><span>Since Monday</span></button>
+    <div><small>Water alerts</small><strong id="alerts">—</strong><span id="coverage"></span></div>
+  </section>
+  <div class="workspace">
+    <section class="history">
+      <div class="row"><h2>Sessions</h2><button id="latest">Latest</button></div>
+      <div id="sessions"></div>
+      <div class="row"><button id="newer">← Newer</button><button id="older">Older →</button></div>
+    </section>
+    <section id="detail">
+      <div class="row"><h2 id="heading">Select a session</h2><span class="tag" id="kind"></span></div>
+      <p id="timing"></p>
+      <div id="editor" hidden>
+        <div class="numbers"><div><small>Volume</small><b id="gal"></b></div><div><small>Duration</small><b id="duration"></b></div><div><small>Peak</small><b id="peak"></b></div></div>
+        <canvas aria-label="Flow in gallons per minute over time. Select a time to split."></canvas>
+        <div class="row"><small id="cursor">Select the graph to place a split.</small><button id="split" disabled>Split here</button></div>
+        <hr>
+        <form id="form">
+          <div class="fields"><label>Fixture<input id="fixture" maxlength="60" list="labels" placeholder="e.g. Upstairs shower" autocomplete="off"></label>
+          <label>Use as<select id="mode"><option value="normal">Training example</option><option value="ignore">Ignore</option><option value="maintenance">Maintenance</option></select></label></div>
+          <datalist id="labels"></datalist>
+          <div id="extras"></div>
+          <div class="row"><button type="button" id="merge">Merge with next</button><button class="primary">Save label</button></div>
+        </form>
+        <details><summary>Context at start and after 90 seconds</summary><div id="snapshot"></div></details>
+      </div>
+    </section>
+  </div>
+  <footer id="footer"></footer>
+</main>
+<dialog id="breakdown"><div class="row"><h2 id="period"></h2><button class="close">Close</button></div><div id="totals"></div></dialog>
+<dialog id="settings">
+  <div class="row"><h2>Context &amp; history</h2><button class="close">Close</button></div>
+  <p>Select up to 32 entities. DripDrop saves their state changes locally from now on. Removing an entity stops capture and keeps its past data.</p>
+  <label>Find an entity<input type="search" id="search" placeholder="Search by name or entity ID"></label>
+  <div id="options"></div>
+  <div id="picked"></div>
+  <div class="fields"><label>Away indicator<select id="away"></select></label><label>Exact away state<input id="awayState" maxlength="60"></label></div>
+  <button class="primary" id="save">Save context</button>
+  <hr>
+  <h3>Import older history</h3>
+  <p>Choose an HA history.csv export. Only raw changes before your first stored reading are added. Hourly means update the baseline.</p>
+  <input id="csv" type="file" accept=".csv"><button id="import">Import CSV</button>
+  <p id="problem" role="alert"></p>
+</dialog>
+</body></html>

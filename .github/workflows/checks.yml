@@ -1,0 +1,63 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: dripdrop/package-lock.json
+      - name: Install locked dependencies
+        working-directory: dripdrop
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run tests with synthetic data
+        working-directory: dripdrop
+        run: npm test
+      - name: Verify App image
+        run: |
+          docker build --tag dripdrop:check dripdrop
+          docker run --rm --network none --entrypoint node dripdrop:check --input-type=module -e "
+            import {Store} from './src/store.js'
+            import {seedDemo,demoNow} from './src/demo.js'
+            import {messages} from './src/mqtt.js'
+            import './src/http.js'
+            const db=new Store(':memory:')
+            seedDemo(db)
+            const report=db.report(demoNow)
+            if (report.last.overlaps.length!==1 || messages(report)['dripdrop/alert']!=='OFF') process.exit(1)
+            console.log('Offline container smoke test passed')
+          "
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Package the versioned App
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./dripdrop/package.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
+          zip -r "DripDrop-$version.zip" dripdrop/{Dockerfile,.dockerignore,config.yaml,package.json,package-lock.json,icon.png,logo.png,README.md,DOCS.md,CHANGELOG.md,src,web,translations}
+          gh release create "$GITHUB_REF_NAME" "DripDrop-$version.zip" --verify-tag --title "DripDrop $version" --generate-notes

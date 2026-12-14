@@ -1,0 +1,26 @@
+# Keep household data, local credentials and development files out of Git.
+*.csv
+*.csv.*
+*.sqlite*
+*.db
+*.db-*
+*.zip
+*.tar
+*.gz
+*.log
+*.pem
+*.key
+.env
+.env.*
+*.local
+data/
+private/
+options.json
+secrets.yaml
+.storage/
+node_modules/
+coverage/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db

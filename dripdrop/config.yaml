@@ -1,0 +1,33 @@
+name: DripDrop
+version: "1.0.1"
+slug: dripdrop
+url: https://github.com/AftermathLK/DripDrop
+description: Learn fixtures, review water use and spot unusual flow from a single meter.
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+homeassistant_api: true
+services:
+  - mqtt:want
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:water
+panel_title: DripDrop
+panel_admin: true
+watchdog: "http://[HOST]:[PORT:8099]/health"
+options:
+  entity: sensor.water_flow_rate
+  history_days: 10
+  continuous_minutes: 45
+  high_gpm: 5.0
+  away_minutes: 2
+  hour_floor_gal: 28
+schema:
+  entity: str
+  history_days: int(1,31)
+  continuous_minutes: int(5,240)
+  high_gpm: float(0.1,100)
+  away_minutes: int(1,60)
+  hour_floor_gal: int(1,500)
